@@ -1,0 +1,159 @@
+=== 7.1b пуш тига з номером коміту (a0e331d)
+The push refers to repository [ghcr.io/ilis34243/kpz-app]
+44136fa355b3: Waiting
+a5789fc40e82: Waiting
+fdd88b3816c6: Waiting
+990a9c434e5e: Waiting
+990a9c434e5e: Waiting
+44136fa355b3: Waiting
+a5789fc40e82: Waiting
+fdd88b3816c6: Waiting
+44136fa355b3: Waiting
+a5789fc40e82: Waiting
+fdd88b3816c6: Waiting
+990a9c434e5e: Waiting
+fdd88b3816c6: Waiting
+990a9c434e5e: Waiting
+44136fa355b3: Waiting
+a5789fc40e82: Waiting
+990a9c434e5e: Waiting
+44136fa355b3: Waiting
+a5789fc40e82: Waiting
+fdd88b3816c6: Waiting
+990a9c434e5e: Waiting
+44136fa355b3: Waiting
+a5789fc40e82: Waiting
+fdd88b3816c6: Waiting
+990a9c434e5e: Waiting
+44136fa355b3: Waiting
+a5789fc40e82: Waiting
+fdd88b3816c6: Waiting
+990a9c434e5e: Waiting
+44136fa355b3: Waiting
+a5789fc40e82: Waiting
+fdd88b3816c6: Waiting
+fdd88b3816c6: Waiting
+990a9c434e5e: Waiting
+44136fa355b3: Waiting
+a5789fc40e82: Waiting
+990a9c434e5e: Waiting
+44136fa355b3: Waiting
+a5789fc40e82: Waiting
+fdd88b3816c6: Waiting
+990a9c434e5e: Waiting
+44136fa355b3: Waiting
+a5789fc40e82: Waiting
+fdd88b3816c6: Waiting
+990a9c434e5e: Waiting
+44136fa355b3: Waiting
+a5789fc40e82: Waiting
+fdd88b3816c6: Waiting
+44136fa355b3: Waiting
+a5789fc40e82: Waiting
+fdd88b3816c6: Waiting
+990a9c434e5e: Waiting
+44136fa355b3: Waiting
+a5789fc40e82: Waiting
+fdd88b3816c6: Waiting
+990a9c434e5e: Waiting
+fdd88b3816c6: Waiting
+39dc083afc39: Waiting
+bf7a4185f015: Waiting
+990a9c434e5e: Waiting
+44136fa355b3: Waiting
+a5789fc40e82: Layer already exists
+990a9c434e5e: Waiting
+44136fa355b3: Waiting
+fdd88b3816c6: Waiting
+39dc083afc39: Waiting
+bf7a4185f015: Waiting
+990a9c434e5e: Waiting
+44136fa355b3: Waiting
+2780920e5dbf: Waiting
+fdd88b3816c6: Already exists
+39dc083afc39: Waiting
+bf7a4185f015: Waiting
+990a9c434e5e: Layer already exists
+44136fa355b3: Already exists
+2780920e5dbf: Waiting
+7c12895b777b: Waiting
+39dc083afc39: Waiting
+bf7a4185f015: Waiting
+3214acf345c0: Waiting
+bf7a4185f015: Waiting
+3214acf345c0: Waiting
+52630fc75a18: Waiting
+2780920e5dbf: Waiting
+7c12895b777b: Waiting
+39dc083afc39: Layer already exists
+7c12895b777b: Waiting
+bf7a4185f015: Layer already exists
+3214acf345c0: Waiting
+52630fc75a18: Waiting
+dd64bf2dd177: Waiting
+2780920e5dbf: Waiting
+52630fc75a18: Waiting
+dd64bf2dd177: Waiting
+2780920e5dbf: Waiting
+7c12895b777b: Layer already exists
+b839dfae01f6: Waiting
+dcaa5a89b0cc: Waiting
+3214acf345c0: Layer already exists
+52630fc75a18: Layer already exists
+dd64bf2dd177: Waiting
+2780920e5dbf: Waiting
+96ed2737ae31: Waiting
+b839dfae01f6: Waiting
+dcaa5a89b0cc: Waiting
+b839dfae01f6: Layer already exists
+dcaa5a89b0cc: Layer already exists
+8f75a1a20f8e: Waiting
+dd64bf2dd177: Layer already exists
+2780920e5dbf: Waiting
+96ed2737ae31: Waiting
+96ed2737ae31: Layer already exists
+8f75a1a20f8e: Waiting
+2780920e5dbf: Layer already exists
+8f75a1a20f8e: Waiting
+8f75a1a20f8e: Layer already exists
+a0e331d: digest: sha256:380a10dd647717afb9b0d7d30763a0f09a8a1d97760785be79a89a0e92b77853 size: 856
+=== стан до видалення
+ghcr.io/ilis34243/kpz-app:demo sha256:cbbf875e9bd2b97f49ab60190691d6d82217d407a7deb62329c69cc249b577ee cbbf875e9bd2
+ghcr.io/ilis34243/kpz-app:a0e331d sha256:380a10dd647717afb9b0d7d30763a0f09a8a1d97760785be79a89a0e92b77853 380a10dd6477
+=== видаляю обидві локальні копії реєстру (збірку kpz-app:multi не чіпаю)
+Deleted: sha256:cbbf875e9bd2b97f49ab60190691d6d82217d407a7deb62329c69cc249b577ee
+Untagged: ghcr.io/ilis34243/kpz-app:a0e331d
+Untagged: ghcr.io/ilis34243/kpz-app@sha256:380a10dd647717afb9b0d7d30763a0f09a8a1d97760785be79a89a0e92b77853
+Error response from daemon: No such image: ghcr.io/ilis34243/kpz-app@sha256:cbbf875e9bd2b97f49ab60190691d6d82217d407a7deb62329c69cc249b577ee
+=== 7.3a pull за першим дайджестом (sha256:380a10dd647717afb9b0d7d30763a0f09a8a1d97760785be79a89a0e92b77853)
+ghcr.io/ilis34243/kpz-app@sha256:380a10dd647717afb9b0d7d30763a0f09a8a1d97760785be79a89a0e92b77853: Pulling from ilis34243/kpz-app
+Digest: sha256:380a10dd647717afb9b0d7d30763a0f09a8a1d97760785be79a89a0e92b77853
+Status: Downloaded newer image for ghcr.io/ilis34243/kpz-app@sha256:380a10dd647717afb9b0d7d30763a0f09a8a1d97760785be79a89a0e92b77853
+ghcr.io/ilis34243/kpz-app@sha256:380a10dd647717afb9b0d7d30763a0f09a8a1d97760785be79a89a0e92b77853
+відповідь: {"KPZ_OSCAR":"4bcdbcda","app":"kpz-app","dependency":"github.com/go-chi/chi/v5","listen":":5838","stack":"go","version":"umber-1"}
+=== 7.3b pull за тегом demo
+demo: Pulling from ilis34243/kpz-app
+7dcd0d83123b: Pulling fs layer
+44136fa355b3: Already exists
+7dcd0d83123b: Already exists
+7dcd0d83123b: Pull complete
+d6c661c44409: Download complete
+Digest: sha256:cbbf875e9bd2b97f49ab60190691d6d82217d407a7deb62329c69cc249b577ee
+Status: Downloaded newer image for ghcr.io/ilis34243/kpz-app:demo
+ghcr.io/ilis34243/kpz-app:demo
+відповідь: {"KPZ_OSCAR":"4bcdbcda","app":"kpz-app","dependency":"github.com/go-chi/chi/v5","listen":":5838","stack":"go","version":"umber-9"}
+=== 7.4 що лежить у реєстрі: маніфести обох тегів безпосередньо з ghcr.io
+-- тег demo
+MediaType: application/vnd.oci.image.index.v1+json
+Digest:    sha256:cbbf875e9bd2b97f49ab60190691d6d82217d407a7deb62329c69cc249b577ee
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    linux/amd64
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    unknown/unknown
+-- тег a0e331d
+MediaType: application/vnd.oci.image.index.v1+json
+Digest:    sha256:380a10dd647717afb9b0d7d30763a0f09a8a1d97760785be79a89a0e92b77853
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    linux/amd64
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    unknown/unknown
