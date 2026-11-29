@@ -1,0 +1,45 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.bad
+#1 transferring dockerfile: 196B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/golang:1.27
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 102B done
+#3 DONE 0.0s
+
+#4 [1/5] FROM docker.io/library/golang:1.27@sha256:5f1b98fa02fe396ebce2a0227a0e08309e11792915b9dd2e1f71053d7e7e6666
+#4 resolve docker.io/library/golang:1.27@sha256:5f1b98fa02fe396ebce2a0227a0e08309e11792915b9dd2e1f71053d7e7e6666 0.0s done
+#4 DONE 0.0s
+
+#5 [2/5] WORKDIR /src
+#5 CACHED
+
+#6 [internal] load build context
+#6 transferring context: 115B 0.0s done
+#6 DONE 0.0s
+
+#7 [3/5] COPY app/ ./
+#7 DONE 0.1s
+
+#8 [4/5] RUN go mod download
+#8 DONE 0.9s
+
+#9 [5/5] RUN go build -o /kpz-app .
+#9 DONE 18.9s
+
+#10 exporting to image
+#10 exporting layers
+#10 exporting layers 4.6s done
+#10 exporting manifest sha256:f730d60e3684cf01ed6502562f0b9f45f1e0afc5545cc01c5bdaff8be0806d00 0.0s done
+#10 exporting config sha256:af20c799dde0107ce10b1bea539bafffb50a9aab897c2eb1d927496abed0c36b 0.0s done
+#10 exporting attestation manifest sha256:d6df9d00a3f6eba0cce8fcc6a521844a0c83ba14db3a23b7fe8d7c4bfd8e0b00 0.0s done
+#10 exporting manifest list sha256:96a13696d41c3f15d991480c5995b5dde5f3bb064bf5d853251c9cd7d14c2783 0.0s done
+#10 naming to docker.io/library/kpz-app:3.4
+#10 naming to docker.io/library/kpz-app:3.4 done
+#10 unpacking to docker.io/library/kpz-app:3.4
+#10 unpacking to docker.io/library/kpz-app:3.4 1.2s done
+#10 DONE 6.1s

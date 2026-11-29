@@ -1,0 +1,27 @@
+=== базова виміряна RSS (ліміт 256m) ===
+-- N=0
+touched 0 MiB and still running
+VmHWM:	    2252 kB
+VmRSS:	    2252 kB
+panic: runtime error: index out of range [0] with length 0
+
+goroutine 1 [running]:
+main.main()
+	alloc/main.go:31 +0x335
+-- N=1
+touched 1 MiB and still running
+VmHWM:	    3192 kB
+VmRSS:	    3192 kB
+-- N=61
+touched 61 MiB and still running
+VmHWM:	   65132 kB
+VmRSS:	   65132 kB
+
+=== на межі ліміту 64m ===
+-- N=61
+touched 61 MiB and still running
+VmHWM:	   64484 kB
+VmRSS:	   64484 kB
+exit=0
+-- N=62
+exit=137

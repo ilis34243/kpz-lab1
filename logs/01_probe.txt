@@ -1,0 +1,25 @@
+$ docker run -d --name probe alpine:3.20 sleep 600
+c380d33ca6ed0d827cc29d2ce42c4c2ea47354f1f507eb03114eb90f46039268
+
+$ docker exec probe ps
+PID   USER     TIME  COMMAND
+    1 root      0:00 sleep 600
+    7 root      0:00 ps
+
+$ docker top probe
+UID                 PID                 PPID                C                   STIME               TTY                 TIME                CMD
+root                663                 638                 1                   15:28               ?                   00:00:00            sleep 600
+
+$ docker inspect -f "{{.State.Pid}} {{.Config.Hostname}} {{.State.StartedAt}}" probe
+663 c380d33ca6ed 2026-11-29T15:28:19.008434679Z
+
+$ docker exec probe hostname
+c380d33ca6ed
+
+$ docker exec probe cat /proc/sys/kernel/hostname
+c380d33ca6ed
+
+$ docker exec probe ps -o pid,ppid,comm
+PID   PPID  COMMAND
+    1     0 sleep
+   25     0 ps

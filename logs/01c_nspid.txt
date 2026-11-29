@@ -1,0 +1,16 @@
+$ docker inspect -f '{{.State.Pid}}' probe3  ->  40894
+$ docker top probe3
+UID                 PID                 PPID                C                   STIME               TTY                 TIME                CMD
+root                40894               40870               3                   16:07               ?                   00:00:00            sleep 600
+$ docker exec probe3 ps -o pid,ppid,args
+PID   PPID  COMMAND
+    1     0 sleep 600
+    8     0 ps -o pid,ppid,args
+shim (контейнер 5371f92a45822171290751323bcda82a145e25390436b0b2ae12da8a174fabbe): PID у namespace цього шелу = 40987
+Name:	containerd-shim
+PPid:	45
+NSpid:	40987	40870
+main-процес контейнера: PID у namespace цього шелу = 41011
+Name:	sleep
+PPid:	40987
+NSpid:	41011	40894	1

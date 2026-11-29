@@ -1,0 +1,43 @@
+### Б: шел як PID 1
+e3ae0db35444af2dd5115d647d6f2d2ba3e1acc8163f540374e6f77a903913f8
+--- до сигналу: docker top shG
+UID                 PID                 PPID                C                   STIME               TTY                 TIME                CMD
+root                20247               20224               1                   15:50               ?                   00:00:00            sh -c sleep 600; echo bye
+root                20262               20247               0                   15:50               ?                   00:00:00            sleep 600
+--- до сигналу: ps всередині
+shG
+--- через 2 с після SIGTERM (PID 1): docker top shG
+UID                 PID                 PPID                C                   STIME               TTY                 TIME                CMD
+root                20247               20224               0                   15:50               ?                   00:00:00            sh -c sleep 600; echo bye
+root                20262               20247               0                   15:50               ?                   00:00:00            sleep 600
+--- через 2 с після SIGTERM (PID 1): ps всередині
+running=true
+
+### Г: --init + шел
+b5275bd6055af5d801c2ef98151d87821dfd8313ac4a39763ee28f3d9b54bd06
+--- до сигналу: docker top shH
+UID                 PID                 PPID                C                   STIME               TTY                 TIME                CMD
+root                20353               20329               1                   15:50               ?                   00:00:00            /sbin/docker-init -- sh -c sleep 600; echo bye
+root                20367               20353               0                   15:50               ?                   00:00:00            sh -c sleep 600; echo bye
+root                20368               20367               0                   15:50               ?                   00:00:00            sleep 600
+--- до сигналу: ps всередині
+shH
+--- через 2 с після SIGTERM (PID 1): docker top shH
+Error response from daemon: container b5275bd6055af5d801c2ef98151d87821dfd8313ac4a39763ee28f3d9b54bd06 is not running
+--- через 2 с після SIGTERM (PID 1): ps всередині
+Error response from daemon: container b5275bd6055af5d801c2ef98151d87821dfd8313ac4a39763ee28f3d9b54bd06 is not running
+running=false
+
+### Д: Go-застосунок без --init
+d52812fe8317bf250e619db3b27340d1989d03ec1482e6cff6c3b42557048eca
+--- до сигналу: docker top shI
+UID                 PID                 PPID                C                   STIME               TTY                 TIME                CMD
+root                20455               20431               1                   15:50               ?                   00:00:00            /kpz-app
+--- до сигналу: ps всередині
+shI
+--- через 2 с після SIGTERM (PID 1): docker top shI
+Error response from daemon: container d52812fe8317bf250e619db3b27340d1989d03ec1482e6cff6c3b42557048eca is not running
+--- через 2 с після SIGTERM (PID 1): ps всередині
+Error response from daemon: container d52812fe8317bf250e619db3b27340d1989d03ec1482e6cff6c3b42557048eca is not running
+running=false
+

@@ -1,0 +1,13 @@
+$ docker run -d --name kpz-app -p 8080:5838 kpz-app:multi
+135cf0aa983c378916a7e796369d596d2a5644bfb8b60acffb3c67aabda44698
+
+$ curl -i http://localhost:8080/
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Sun, 29 Nov 2026 15:35:48 GMT
+Content-Length: 131
+
+{"KPZ_OSCAR":"4bcdbcda","app":"kpz-app","dependency":"github.com/go-chi/chi/v5","listen":":5838","stack":"go","version":"umber-1"}
+
+$ docker logs kpz-app
+2026/11/29 15:35:45 kpz-app listening on :5838

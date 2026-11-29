@@ -1,0 +1,20 @@
+=== kpz-app:single (38540 записів) ===
+  usr/local/go             є (17375)
+  usr/bin/sh               є (1)
+  usr/bin/bash             є (1)
+  usr/bin/gcc              є (1)
+  root/.cache/go-build     є (1764)
+  go/pkg/mod               є (114)
+  kpz-app                  є (1)
+  etc/passwd               є (1)
+  etc/ssl/certs            є (298)
+=== kpz-app:multi (1444 записів) ===
+  usr/local/go             ВІДСУТНЄ
+  usr/bin/sh               ВІДСУТНЄ
+  usr/bin/bash             ВІДСУТНЄ
+  usr/bin/gcc              ВІДСУТНЄ
+  root/.cache/go-build     ВІДСУТНЄ
+  go/pkg/mod               ВІДСУТНЄ
+  kpz-app                  є (1)
+  etc/passwd               є (1)
+  etc/ssl/certs            є (2)

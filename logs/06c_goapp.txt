@@ -1,0 +1,20 @@
+### Go-застосунок без --init: docker run -d --name goA -p 8081:5838 kpz-app:multi
+dccec4407ae6bfd5f9a051d6a25e791b59d3bb4eaff3c42b723ddeff21083a7b
+{"KPZ_OSCAR":"4bcdbcda","app":"kpz-app","dependency":"github.com/go-chi/chi/v5","listen":":5838","stack":"go","version":"umber-1"}
+
+goA
+Go-застосунок без --init | час зупинки 0.7 с | ExitCode=143 | Status=exited
+--- stdout контейнера
+2026/11/29 15:51:04 kpz-app listening on :5838
+
+### Go-застосунок з --init: docker run -d --name goB --init -p 8081:5838 kpz-app:multi
+79f00cad842ae6db74e089241789f81e6d3ed3c2353cf4c36bee6676da9166d6
+{"KPZ_OSCAR":"4bcdbcda","app":"kpz-app","dependency":"github.com/go-chi/chi/v5","listen":":5838","stack":"go","version":"umber-1"}
+
+goB
+Go-застосунок з --init | час зупинки 0.6 с | ExitCode=143 | Status=exited
+--- stdout контейнера
+2026/11/29 15:51:10 kpz-app listening on :5838
+
+goA
+goB

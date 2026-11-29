@@ -1,0 +1,73 @@
+### А exec-форма: docker run -d --name sigA alpine:3.20 sleep 600
+11a647ad95a56eebfc6d01ffb19e1a4e8ebf4cfe3eabfbcb20ac89a6450161b1
+--- docker top sigA
+UID                 PID                 PPID                C                   STIME               TTY                 TIME                CMD
+root                19640               19617               1                   15:48               ?                   00:00:00            sleep 600
+--- ps всередині контейнера
+PID   PPID  COMMAND
+    1     0 sleep 600
+    7     0 ps -o pid,ppid,args
+sigA
+А exec-форма | час зупинки 10.6 с | ExitCode=137 | Signal=exited
+
+### Б через shell: docker run -d --name sigB alpine:3.20 sh -c sleep 600; echo bye
+c9db605bcfd9a62a31181c79202c96adf1d0e98719b834ee9f0a7bfe64310c27
+--- docker top sigB
+UID                 PID                 PPID                C                   STIME               TTY                 TIME                CMD
+root                19745               19723               1                   15:48               ?                   00:00:00            sh -c sleep 600; echo bye
+root                19759               19745               0                   15:48               ?                   00:00:00            sleep 600
+--- ps всередині контейнера
+PID   PPID  COMMAND
+    1     0 sh -c sleep 600; echo bye
+    7     1 sleep 600
+    8     0 ps -o pid,ppid,args
+sigB
+Б через shell | час зупинки 10.8 с | ExitCode=137 | Signal=exited
+
+### В з --init: docker run -d --name sigC --init alpine:3.20 sleep 600
+e0408f44641af5f607d2f1af829ec7a887ce451cdc4eb5472382993d750832ba
+--- docker top sigC
+UID                 PID                 PPID                C                   STIME               TTY                 TIME                CMD
+root                19853               19830               1                   15:49               ?                   00:00:00            /sbin/docker-init -- sleep 600
+root                19868               19853               0                   15:49               ?                   00:00:00            sleep 600
+--- ps всередині контейнера
+PID   PPID  COMMAND
+    1     0 /sbin/docker-init -- sleep 600
+    7     1 sleep 600
+    8     0 ps -o pid,ppid,args
+sigC
+В з --init | час зупинки 0.8 с | ExitCode=143 | Signal=exited
+
+### Г --init + shell: docker run -d --name sigD --init alpine:3.20 sh -c sleep 600; echo bye
+c83c4e3b5e3ad1e267780c8ca1e48492852aac1cc4dbf61eabbb887ffc0472fc
+--- docker top sigD
+UID                 PID                 PPID                C                   STIME               TTY                 TIME                CMD
+root                19954               19930               0                   15:49               ?                   00:00:00            /sbin/docker-init -- sh -c sleep 600; echo bye
+root                19968               19954               0                   15:49               ?                   00:00:00            sh -c sleep 600; echo bye
+root                19969               19968               0                   15:49               ?                   00:00:00            sleep 600
+--- ps всередині контейнера
+PID   PPID  COMMAND
+    1     0 /sbin/docker-init -- sh -c sleep 600; echo bye
+    7     1 sh -c sleep 600; echo bye
+    8     7 sleep 600
+    9     0 ps -o pid,ppid,args
+sigD
+Г --init + shell | час зупинки 0.6 с | ExitCode=143 | Signal=exited
+
+### контроль: сигнал, надісланий вручну процесу під PID 1 (форма А)
+0cc476221faf2857a0a0bcb7081583ec0b2b52e55b5304fde1d5c5a3ab81bafd
+sigE
+після SIGTERM running=true
+sigE
+після SIGINT running=true
+sigE
+після SIGHUP running=true
+sigE
+після SIGKILL running=false ExitCode=137
+sigE
+
+### контроль: застосунок kpz-app (Go) як PID 1, форма В
+0576f93f5c20684f54b6dfd2af9ebf9321b2fba00e202fd417bf29a30e92f16a
+sigF
+Go-застосунок з --init | час зупинки 0.7 с | ExitCode=143
+sigF

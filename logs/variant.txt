@@ -1,0 +1,10 @@
+LOGIN=ilis34243
+STACK=go
+DEPENDENCY=github.com/go-chi/chi/v5
+SINGLE_BASE=golang:1.27
+FINAL_BASE=gcr.io/distroless/static-debian12
+APP_PORT=5838
+ENV_NAME=KPZ_OSCAR
+TOKEN=4bcdbcda
+CHANGE_FIELD=umber
+MEM_LIMIT_MB=64

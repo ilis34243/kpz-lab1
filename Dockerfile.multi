@@ -1,0 +1,18 @@
+FROM golang:1.27 AS build
+
+WORKDIR /src
+
+COPY app/go.mod app/go.sum ./
+RUN go mod download
+
+COPY app/ ./
+RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/kpz-app .
+
+FROM gcr.io/distroless/static-debian12
+
+COPY --from=build /out/kpz-app /kpz-app
+
+ENV KPZ_OSCAR=4bcdbcda
+EXPOSE 5838
+
+ENTRYPOINT ["/kpz-app"]

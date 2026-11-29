@@ -1,0 +1,25 @@
+$ docker image ls kpz-app
+IMAGE            ID             DISK USAGE   CONTENT SIZE   EXTRA
+kpz-app:single   839acd606e17       1.45GB          349MB   U    
+
+$ docker history kpz-app:single
+IMAGE          CREATED          CREATED BY                                      SIZE      COMMENT
+839acd606e17   33 seconds ago   ENTRYPOINT ["/kpz-app"]                         0B        buildkit.dockerfile.v0
+<missing>      33 seconds ago   EXPOSE [5838/tcp]                               0B        buildkit.dockerfile.v0
+<missing>      33 seconds ago   ENV KPZ_OSCAR=4bcdbcda                          0B        buildkit.dockerfile.v0
+<missing>      33 seconds ago   RUN /bin/sh -c go build -o /kpz-app . # buil…   120MB     buildkit.dockerfile.v0
+<missing>      45 seconds ago   COPY app/ ./ # buildkit                         12.3kB    buildkit.dockerfile.v0
+<missing>      45 seconds ago   RUN /bin/sh -c go mod download # buildkit       815kB     buildkit.dockerfile.v0
+<missing>      47 seconds ago   COPY app/go.mod app/go.sum ./ # buildkit        16.4kB    buildkit.dockerfile.v0
+<missing>      47 seconds ago   WORKDIR /src                                    8.19kB    buildkit.dockerfile.v0
+<missing>      5 days ago       WORKDIR /go                                     4.1kB     buildkit.dockerfile.v0
+<missing>      5 days ago       RUN /bin/sh -c mkdir -p "$GOPATH/src" "$GOPA…   16.4kB    buildkit.dockerfile.v0
+<missing>      5 days ago       COPY /target/ / # buildkit                      296MB     buildkit.dockerfile.v0
+<missing>      5 days ago       ENV PATH=/go/bin:/usr/local/go/bin:/usr/loca…   0B        buildkit.dockerfile.v0
+<missing>      5 days ago       ENV GOPATH=/go                                  0B        buildkit.dockerfile.v0
+<missing>      5 days ago       ENV GOTOOLCHAIN=local                           0B        buildkit.dockerfile.v0
+<missing>      5 days ago       ENV GOLANG_VERSION=1.27.4                       0B        buildkit.dockerfile.v0
+<missing>      5 days ago       RUN /bin/sh -c set -eux;  apt-get update;  a…   287MB     buildkit.dockerfile.v0
+<missing>      5 days ago       RUN /bin/sh -c set -eux;  apt-get update;  a…   202MB     buildkit.dockerfile.v0
+<missing>      5 days ago       RUN /bin/sh -c set -eux;  apt-get update;  a…   65MB      buildkit.dockerfile.v0
+<missing>      6 days ago       # debian.sh --arch 'amd64' out/ 'trixie' '@1…   134MB     debuerreotype 0.17

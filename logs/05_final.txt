@@ -1,0 +1,12 @@
+=== межі без свопу (--memory 64m --memory-swap 64m) ===
+N=60   exit=0    touched 60 MiB and still running VmHWM:	   62940 kB VmRSS:	   62940 kB 
+N=61   exit=0    touched 61 MiB and still running VmHWM:	   64104 kB VmRSS:	   64104 kB 
+N=62   exit=137  touched 62 MiB and still running 
+N=63   exit=137   
+N=64   exit=137   
+
+=== межі зі свопом (лише --memory 64m, swap=64m за замовчуванням) ===
+N=124  exit=0    touched 124 MiB and still running VmHWM:	   63228 kB VmRSS:	   63228 k
+N=125  exit=0    touched 125 MiB and still running VmHWM:	   64276 kB VmRSS:	   64276 k
+N=126  exit=137   
+N=128  exit=137   

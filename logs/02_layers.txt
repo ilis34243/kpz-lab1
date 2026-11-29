@@ -1,0 +1,6 @@
+$ docker run --rm --entrypoint du kpz-app:single -sh /kpz-app /root/.cache/go-build /go/pkg/mod /usr/local/go /usr/bin/gcc
+11M	/kpz-app
+104M	/root/.cache/go-build
+740K	/go/pkg/mod
+283M	/usr/local/go
+0	/usr/bin/gcc

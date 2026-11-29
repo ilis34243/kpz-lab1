@@ -1,0 +1,7 @@
+$ docker exec probe cat /proc/1/cgroup
+0::/
+
+$ docker inspect -f "{{.Id}}" probe
+c380d33ca6ed0d827cc29d2ce42c4c2ea47354f1f507eb03114eb90f46039268
+
+--- who is PPID 638 (у VM) ---

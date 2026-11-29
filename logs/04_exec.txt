@@ -1,0 +1,5 @@
+$ docker exec kpz-app sh -c "echo hi"   # kpz-app:multi
+OCI runtime exec failed: exec failed: unable to start container process: exec: "sh": executable file not found in $PATH
+
+$ docker exec kpz-app ls /   # kpz-app:multi
+OCI runtime exec failed: exec failed: unable to start container process: exec: "ls": executable file not found in $PATH

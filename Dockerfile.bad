@@ -1,0 +1,12 @@
+FROM golang:1.27
+
+WORKDIR /src
+
+COPY app/ ./
+RUN go mod download
+RUN go build -o /kpz-app .
+
+ENV KPZ_OSCAR=4bcdbcda
+EXPOSE 5838
+
+ENTRYPOINT ["/kpz-app"]

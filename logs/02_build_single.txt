@@ -1,0 +1,74 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 223B 0.1s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/golang:1.27
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 102B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 1.12kB done
+#4 DONE 0.0s
+
+#5 [1/6] FROM docker.io/library/golang:1.27@sha256:5f1b98fa02fe396ebce2a0227a0e08309e11792915b9dd2e1f71053d7e7e6666
+#5 resolve docker.io/library/golang:1.27@sha256:5f1b98fa02fe396ebce2a0227a0e08309e11792915b9dd2e1f71053d7e7e6666 0.0s done
+#5 DONE 0.2s
+
+#5 [1/6] FROM docker.io/library/golang:1.27@sha256:5f1b98fa02fe396ebce2a0227a0e08309e11792915b9dd2e1f71053d7e7e6666
+#5 extracting sha256:133e21d3e00f3d2179ee10bc16a86f143abd8d09d42089b8b8542a3f01c80448
+#5 extracting sha256:133e21d3e00f3d2179ee10bc16a86f143abd8d09d42089b8b8542a3f01c80448 1.3s done
+#5 DONE 1.5s
+
+#5 [1/6] FROM docker.io/library/golang:1.27@sha256:5f1b98fa02fe396ebce2a0227a0e08309e11792915b9dd2e1f71053d7e7e6666
+#5 extracting sha256:f0be6780dc18eb58a60fabb4c8bedb0c3ea852f4f3c7d199d0dd2ca073068d3c
+#5 extracting sha256:f0be6780dc18eb58a60fabb4c8bedb0c3ea852f4f3c7d199d0dd2ca073068d3c 0.6s done
+#5 DONE 2.1s
+
+#5 [1/6] FROM docker.io/library/golang:1.27@sha256:5f1b98fa02fe396ebce2a0227a0e08309e11792915b9dd2e1f71053d7e7e6666
+#5 extracting sha256:c2acb1a7e2440113768de2c5a81ca8c6c89281a433d4e9f05eecc3082aac2c04
+#5 extracting sha256:c2acb1a7e2440113768de2c5a81ca8c6c89281a433d4e9f05eecc3082aac2c04 2.1s done
+#5 extracting sha256:85676bd03b422ac9e56cfa27ac34c2bde09c4e32ec6c8adafcb54f609e270b80
+#5 extracting sha256:85676bd03b422ac9e56cfa27ac34c2bde09c4e32ec6c8adafcb54f609e270b80 2.0s done
+#5 DONE 6.1s
+
+#5 [1/6] FROM docker.io/library/golang:1.27@sha256:5f1b98fa02fe396ebce2a0227a0e08309e11792915b9dd2e1f71053d7e7e6666
+#5 extracting sha256:83d129a974dd319fef9f5f496bf3a04194c14ba0fbf95635c2d5577185dd0b2f
+#5 extracting sha256:83d129a974dd319fef9f5f496bf3a04194c14ba0fbf95635c2d5577185dd0b2f 3.8s done
+#5 DONE 9.9s
+
+#5 [1/6] FROM docker.io/library/golang:1.27@sha256:5f1b98fa02fe396ebce2a0227a0e08309e11792915b9dd2e1f71053d7e7e6666
+#5 extracting sha256:0a735b0e68498f0a9294f98d02ad37ebf22a6f30d2f9860aed527a962ede12ea 0.0s done
+#5 extracting sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 0.0s done
+#5 DONE 9.9s
+
+#6 [2/6] WORKDIR /src
+#6 DONE 0.3s
+
+#7 [3/6] COPY app/go.mod app/go.sum ./
+#7 DONE 0.1s
+
+#8 [4/6] RUN go mod download
+#8 DONE 2.2s
+
+#9 [5/6] COPY app/ ./
+#9 DONE 0.1s
+
+#10 [6/6] RUN go build -o /kpz-app .
+#10 DONE 12.1s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 3.2s done
+#11 exporting manifest sha256:e2ef77262d46dad494d610aee84ffc72c3322aa21671bd59c9b3b1ef54d636cd 0.0s done
+#11 exporting config sha256:261557c7cc63fc97e47fd85c48e0d58bff5d424abcff492ddfd79ec4a2ce44d7 done
+#11 exporting attestation manifest sha256:4f724754b4f194d0fe0cfb932d73822b9b90a977550bd5cb849e05d6418f94d9 0.0s done
+#11 exporting manifest list sha256:839acd606e1796a789e78139b2fced781a51c21ec9793c283ddb81e663abfaf8 0.0s done
+#11 naming to docker.io/library/kpz-app:single done
+#11 unpacking to docker.io/library/kpz-app:single
+#11 unpacking to docker.io/library/kpz-app:single 0.8s done
+#11 DONE 4.1s

@@ -1,0 +1,4 @@
+3.1  df=Dockerfile       cached=1   done=0   time=31.3s
+3.2  df=Dockerfile       cached=5   done=0   time=1.7s
+3.3  df=Dockerfile       cached=3   done=0   time=33.3s
+3.4  df=Dockerfile.bad   cached=1   done=0   time=27.7s
