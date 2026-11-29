@@ -6,17 +6,12 @@ mkdir -p logs
 
 LOGIN=ilis34243
 REPO=ghcr.io/$LOGIN/kpz-app
-
-echo "### вхід у ghcr.io: вставити PAT із scope write:packages (символи не відображаються)"
-read -r -s -p "PAT: " PAT
-printf '%s' "$PAT" | docker login ghcr.io -u "$LOGIN" --password-stdin
-unset PAT
-echo >> "$LOG"
+SHA=$(git rev-parse --short HEAD)
 
 {
 	echo "=== 7.1 тегування і перший push"
 	docker tag kpz-app:multi "$REPO:demo"
-	docker tag kpz-app:multi "$REPO:$(git rev-parse --short HEAD)"
+	docker tag kpz-app:multi "$REPO:$SHA"
 	docker push "$REPO:demo"
 	docker image inspect --format '{{join .RepoDigests "\n"}}' "$REPO:demo"
 
