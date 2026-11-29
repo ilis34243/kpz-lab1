@@ -36,10 +36,14 @@ bash scripts/06b_confirm.sh                    # контроль: дерево 
 bash scripts/06c_goapp.sh                      # контроль: Go-застосунок з --init і без
 bash scripts/01c_nspid.sh                      # контроль: NSpid для того самого процесу
 bash tools/alloc/build.sh                      # перестворити бінарник для завдання 5
+bash scripts/07a_login.sh                      # вхід у ghcr.io (PAT з клавіатури)
+bash scripts/07_publish.sh                     # завдання 7: пуш, дайджести, пул за дайджестом
 ```
 
-`scripts/07_publish.sh` (завдання 7) не запускався: він пушить у `ghcr.io` і тому лишається
-підготовленим до прогону вручну — вхід у реєстр скрипт питає з клавіатури й не зберігає токен.
+Завдання 7 розбито на два кроки: `bash scripts/07a_login.sh` — вхід у `ghcr.io` (PAT із scope
+`write:packages` вводиться з клавіатури, у журнали не потрапляє), після чого
+`bash scripts/07_publish.sh` — тегування, пуш, дайджести та пул за дайджестом; вивід у
+`logs/07_publish.txt`.
 
 Прибрати за собою: `docker rm -f kpz-app probe probe3 sigA sigB sigC sigD oom half`.
 

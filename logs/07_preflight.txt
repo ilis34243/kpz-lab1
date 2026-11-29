@@ -1,0 +1,21 @@
+=== попередня перевірка пушу без активної сесії ghcr.io (2026-11-29 20:22)
+The push refers to repository [ghcr.io/ilis34243/kpz-app]
+44136fa355b3: Waiting
+990a9c434e5e: Waiting
+a5789fc40e82: Waiting
+fdd88b3816c6: Waiting
+990a9c434e5e: Waiting
+a5789fc40e82: Waiting
+fdd88b3816c6: Waiting
+44136fa355b3: Waiting
+fdd88b3816c6: Waiting
+44136fa355b3: Waiting
+990a9c434e5e: Waiting
+a5789fc40e82: Waiting
+990a9c434e5e: Waiting
+a5789fc40e82: Waiting
+fdd88b3816c6: Waiting
+44136fa355b3: Waiting
+error from registry: denied
+denied
+код виводу: 1
