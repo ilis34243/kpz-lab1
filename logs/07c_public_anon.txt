@@ -1,0 +1,69 @@
+Завдання 7, додаткова перевірка після зміни видимості пакета на public (2026-12-06).
+
+=== 1. Токен без облікових даних (anonymous pull scope) ===
+$ curl -s "https://ghcr.io/token?scope=repository:ilis34243/kpz-app:pull"
+{"token":"dj9camG...","expires_in":300}   # довжина токена 56 символів, Authorization-заголовка в запиті не було
+
+=== 2. Манифести за обома дайджестами і за тегами ===
+$ curl -s -o /dev/null -w "%{http_code}\n" -H "Authorization: Bearer $TOKEN" \
+    -H "Accept: application/vnd.oci.image.index.v1+json" \
+    "https://ghcr.io/v2/ilis34243/kpz-app/manifests/sha256:380a10dd647717afb9b0d7d30763a0f09a8a1d97760785be79a89a0e92b77853"
+200
+    ... manifests/sha256:cbbf875e9bd2b97f49ab60190691d6d82217d407a7deb62329c69cc249b577ee
+200
+    ... manifests/demo
+200
+    ... manifests/a0e331d
+200
+
+=== 3. Список тегів ===
+$ curl -s -H "Authorization: Bearer $TOKEN" "https://ghcr.io/v2/ilis34243/kpz-app/tags/list"
+{"name":"ilis34243/kpz-app","tags":["demo","a0e331d"]}
+
+=== 4. Вміст index-маніфесту першого дайджесту ===
+$ curl -s -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.oci.image.index.v1+json" \
+    "https://ghcr.io/v2/ilis34243/kpz-app/manifests/sha256:380a10dd6477...b77853"
+{
+ "schemaVersion": 2,
+ "mediaType": "application/vnd.oci.image.index.v1+json",
+ "manifests": [
+  {
+   "mediaType": "application/vnd.oci.image.manifest.v1+json",
+   "digest": "sha256:9185698751cc1ea1e1f05a72a0f22c012dd62349e2a9438f43714484d9e5c212",
+   "size": 2747,
+   "platform": { "architecture": "amd64", "os": "linux" }
+  },
+  {
+   "mediaType": "application/vnd.oci.image.manifest.v1+json",
+   "digest": "sha256:9cc2ace74bc060166d6ff88426791131b2076ae22a894dd1dea18e7a355a5306",
+   "size": 837,
+   "annotations": {
+    "vnd.docker.reference.digest": "sha256:9185698751cc1ea1e1f05a72a0f22c012dd62349e2a9438f43714484d9e5c212",
+    "vnd.docker.reference.type": "attestation-manifest"
+   },
+   "platform": { "architecture": "unknown", "os": "unknown" }
+  }
+ ]
+}
+
+=== 5. Конфіг і шари amd6-маніфесту (типовий pull читає саме їх) ===
+config: sha256:5908c8829dc9604e7eae45ea4c636eb37650b4c1916d418dd897c50be3102971 2939
+layers: a5789fc40e82:83900, 990a9c434e5e:12481, 39dc083afc39:445709, bf7a4185f015:29005,
+        2780920e5dbf:67, 7c12895b777b:188, 3214acf345c0:123, 52630fc75a18:162,
+        dd64bf2dd177:80, b839dfae01f6:351, dcaa5a89b0cc:314, 96ed2737ae31:143347,
+        8f75a1a20f8e:3248898
+
+$ curl -s -w "\nHTTP %{http_code}\n" -H "Authorization: Bearer $TOKEN" \
+    "https://ghcr.io/v2/ilis34243/kpz-app/blobs/sha256:5908c8829dc9604e7eae45ea4c636eb37650b4c1916d418dd897c50be3102971"
+{"architecture":"amd64","config":{"User":"0","ExposedPorts":{"5838/tcp":{}},"Env":["PATH=/usr/local/sbin:/usr/local/bin:...
+HTTP 200
+
+=== 6. Публічний репозиторій (без Auth) ===
+$ curl -s -o /dev/null -w "%{http_code}\n" https://github.com/ilis34243/kpz-lab1
+200
+$ curl -s -o /dev/null -w "%{http_code}\n" https://api.github.com/repos/ilis34243/kpz-lab1
+200
+
+Зауваження: `docker pull` тут не використовувався, бо демон Docker Desktop зберігає сесію входу в ghcr.io
+у credential helper, і такий пуш не був би доказом анонімності. HTTP-запити вище зроблені без жодного
+збереженого секретa: токен видано анонімним кінцевим `/token` з `scope=...:pull` (лише читання).
